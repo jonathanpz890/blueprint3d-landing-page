@@ -8,6 +8,9 @@ import { Explore } from './pages/Explore';
 import { Quote } from './pages/Quote';
 import { Showcase } from './pages/Showcase';
 import { Contact } from './pages/Contact';
+import { Terms } from './pages/legal/Terms';
+import { Privacy } from './pages/legal/Privacy';
+import { Refunds } from './pages/legal/Refunds';
 import { Management } from './pages/management';
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import { BackgroundShapes } from './components/BackgroundShapes';
@@ -20,6 +23,9 @@ const PAGE_ORDER: Record<string, number> = {
   quote: 3,
   showcase: 4,
   contact: 5,
+  terms: 6,
+  privacy: 7,
+  refunds: 8,
 };
 
 function AppContent() {
@@ -121,6 +127,12 @@ function AppContent() {
         return <Showcase setCurrentPage={handlePageChange} />;
       case 'contact':
         return <Contact />;
+      case 'terms':
+        return <Terms />;
+      case 'privacy':
+        return <Privacy />;
+      case 'refunds':
+        return <Refunds />;
       default:
         return <Home setCurrentPage={handlePageChange} />;
     }

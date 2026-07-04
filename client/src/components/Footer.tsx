@@ -223,10 +223,15 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentPage }) => {
       </div>
 
       <div className="container mx-auto px-6 border-t pt-6 flex flex-col md:flex-row items-center justify-between text-xs gap-4" style={{ borderTopColor: 'rgba(0, 0, 0, 0.05)' }}>
-        <div className="flex items-center gap-4">
+        <div className="flex flex-col md:flex-row items-center gap-4 md:gap-6">
           <span>© {new Date().getFullYear()} BluePrint 3D. {t('footerRights')}</span>
+          <div className="flex items-center gap-4 text-slate-400">
+            <button onClick={() => setCurrentPage('terms')} className="hover:text-slate-600 transition-colors bg-transparent border-none p-0 cursor-pointer">{t('footerTerms')}</button>
+            <button onClick={() => setCurrentPage('privacy')} className="hover:text-slate-600 transition-colors bg-transparent border-none p-0 cursor-pointer">{t('footerPrivacy')}</button>
+            <button onClick={() => setCurrentPage('refunds')} className="hover:text-slate-600 transition-colors bg-transparent border-none p-0 cursor-pointer">{t('footerRefunds')}</button>
+          </div>
         </div>
-        <span className="flex items-center gap-1.5">
+        <span className="flex items-center gap-1.5 mt-2 md:mt-0">
           {t('footerMadeWith')} <Heart className="h-3.5 w-3.5 text-pink-500 fill-pink-500" style={{ color: '#f97316', fill: '#f97316' }} /> {t('footerForMakers')}
         </span>
       </div>

@@ -214,6 +214,9 @@ export const translations = {
         footerRights: "All rights reserved.",
         footerMadeWith: "Made with",
         footerForMakers: "for makers worldwide",
+        footerTerms: "Terms of Service",
+        footerPrivacy: "Privacy Policy",
+        footerRefunds: "Refund Policy",
 
         // Modeling Page
         modelingTitle: "3D Modeling & CAD Design Services",
@@ -449,6 +452,9 @@ export const translations = {
         footerRights: "כל הזכויות שמורות.",
         footerMadeWith: "נוצר עם",
         footerForMakers: "עבור יוצרים ומייקרים בכל העולם",
+        footerTerms: "תנאי שימוש",
+        footerPrivacy: "מדיניות פרטיות",
+        footerRefunds: "מדיניות החזרים",
 
         // Modeling Page
         modelingTitle: "שירותי תכנון ומידול תלת-ממד (CAD)",
