@@ -106,6 +106,32 @@ const getAuthHeader = () => {
   return { 'Authorization': `Bearer ${token}` };
 };
 
+// Helper to filter out Non-Commercial (NC) models
+const filterCommercialModels = async (things: any[], headers: any): Promise<any[]> => {
+  const validModels = [];
+  // We fetch details in parallel to check the license
+  const promises = things.map(async (thing) => {
+    try {
+      const res = await fetch(`https://api.thingiverse.com/things/${thing.id}`, { headers });
+      if (res.ok) {
+        const detail = await res.json();
+        const license = (detail.license || "").toLowerCase();
+        // CC BY-NC, CC BY-NC-SA, etc contain "nc" or "non-commercial"
+        if (license.includes('-nc') || license.includes('non-commercial') || license.includes('noncommercial')) {
+          return null;
+        }
+        return thing;
+      }
+    } catch (e) {
+      // Ignore errors for individual items
+    }
+    return null;
+  });
+
+  const results = await Promise.all(promises);
+  return results.filter(Boolean);
+};
+
 /**
  * GET /api/models/popular
  * Returns a list of popular models. Falls back to mocks if no token.
@@ -129,8 +155,11 @@ export const getPopularModels = async (req: Request, res: Response) => {
 
     const data = await response.json();
     
+    // Filter out Non-Commercial models to comply with TOS
+    const commercialOnly = await filterCommercialModels(data as any[], headers);
+
     // Map Thingiverse response to our clean client schema
-    const formatted = (data as any[]).map(thing => ({
+    const formatted = commercialOnly.map(thing => ({
       id: thing.id,
       name: thing.name,
       thumbnail: thing.thumbnail,
@@ -182,7 +211,11 @@ export const searchModels = async (req: Request, res: Response) => {
     const data = await response.json();
     
     const hits = (data as any).hits || data || [];
-    const formatted = (hits as any[]).map(thing => ({
+    
+    // Filter out Non-Commercial models to comply with TOS
+    const commercialOnly = await filterCommercialModels(hits as any[], headers);
+
+    const formatted = commercialOnly.map(thing => ({
       id: thing.id,
       name: thing.name,
       thumbnail: thing.thumbnail,

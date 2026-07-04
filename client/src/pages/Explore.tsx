@@ -364,6 +364,9 @@ export const Explore: React.FC<ExploreProps> = ({ setCurrentPage }) => {
           <p className="text-sm mt-2" style={{ color: 'var(--text-secondary)' }}>
             {t('exploreDesc')}
           </p>
+          <div className="mt-4 p-3 bg-slate-50 border border-slate-200 rounded-lg text-[11px] text-slate-500 text-left" style={{ direction: 'ltr' }}>
+            <strong>Legal Disclaimer:</strong> Blueprint 3D Studios does not sell 3D models. You are paying exclusively for the 3D printing service, machine time, and materials required to manufacture your selected open-source file. All models displayed are licensed for commercial use or public domain, and full attribution is provided to the original creators via Thingiverse.
+          </div>
         </div>
 
         {/* --- SEARCH BAR --- */}
