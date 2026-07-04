@@ -16,7 +16,7 @@ const MOCK_MODELS = [
       {
         id: 101,
         name: "3dbenchy.stl",
-        download_url: "http://localhost:5173/models/3dbenchy.stl",
+        download_url: "/models/3dbenchy.stl",
         size: 160532
       }
     ]
@@ -35,7 +35,7 @@ const MOCK_MODELS = [
       {
         id: 201,
         name: "chess_pawn.stl",
-        download_url: "http://localhost:5173/models/chess_pawn.stl",
+        download_url: "/models/chess_pawn.stl",
         size: 89432
       }
     ]
@@ -54,7 +54,7 @@ const MOCK_MODELS = [
       {
         id: 301,
         name: "torus.stl",
-        download_url: "http://localhost:5173/models/torus.stl",
+        download_url: "/models/torus.stl",
         size: 163452
       }
     ]
@@ -73,7 +73,7 @@ const MOCK_MODELS = [
       {
         id: 401,
         name: "ribbed-vase-medium-size.stl",
-        download_url: "http://localhost:5173/models/ribbed-vase-medium-size.stl",
+        download_url: "/models/ribbed-vase-medium-size.stl",
         size: 245032
       }
     ]
@@ -92,7 +92,7 @@ const MOCK_MODELS = [
       {
         id: 501,
         name: "example6.stl",
-        download_url: "http://localhost:5173/models/example6.stl",
+        download_url: "/models/example6.stl",
         size: 198032
       }
     ]

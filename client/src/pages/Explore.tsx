@@ -216,8 +216,13 @@ export const Explore: React.FC<ExploreProps> = ({ setCurrentPage }) => {
     setStlError(null);
     setStlModelData(null);
 
-    // Call the server download proxy route to stream the file as binary
-    fetch(`${API_BASE}/models/download?url=${encodeURIComponent(selectedFile.download_url)}`)
+    // If it's a relative URL (mock data), fetch it directly from the public folder, otherwise use the proxy
+    const isLocal = selectedFile.download_url.startsWith('/');
+    const fetchUrl = isLocal 
+      ? selectedFile.download_url 
+      : `${API_BASE}/models/download?url=${encodeURIComponent(selectedFile.download_url)}`;
+
+    fetch(fetchUrl)
       .then(res => {
         if (!res.ok) {
           throw new Error(`Failed to load file: status ${res.status}`);

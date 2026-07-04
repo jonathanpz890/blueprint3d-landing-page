@@ -236,7 +236,12 @@ export const Quote: React.FC<QuoteProps> = ({ pageParams, clearPageParams, setCu
     console.log(`Preloading ${filesToLoad.length} STL file(s) onto the Quote page.`);
 
     const downloadPromises = filesToLoad.map(fileInfo => {
-      return fetch(`${API_BASE}/models/download?url=${encodeURIComponent(fileInfo.url)}`)
+      const isLocal = fileInfo.url.startsWith('/');
+      const fetchUrl = isLocal 
+        ? fileInfo.url 
+        : `${API_BASE}/models/download?url=${encodeURIComponent(fileInfo.url)}`;
+
+      return fetch(fetchUrl)
         .then(res => {
           if (!res.ok) {
             throw new Error(`Failed to download ${fileInfo.name}: status ${res.status}`);
