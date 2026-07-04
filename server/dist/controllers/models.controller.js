@@ -17,7 +17,7 @@ const MOCK_MODELS = [
             {
                 id: 101,
                 name: "3dbenchy.stl",
-                download_url: "http://localhost:5173/models/3dbenchy.stl",
+                download_url: "/models/3dbenchy.stl",
                 size: 160532
             }
         ]
@@ -36,7 +36,7 @@ const MOCK_MODELS = [
             {
                 id: 201,
                 name: "chess_pawn.stl",
-                download_url: "http://localhost:5173/models/chess_pawn.stl",
+                download_url: "/models/chess_pawn.stl",
                 size: 89432
             }
         ]
@@ -55,7 +55,7 @@ const MOCK_MODELS = [
             {
                 id: 301,
                 name: "torus.stl",
-                download_url: "http://localhost:5173/models/torus.stl",
+                download_url: "/models/torus.stl",
                 size: 163452
             }
         ]
@@ -74,7 +74,7 @@ const MOCK_MODELS = [
             {
                 id: 401,
                 name: "ribbed-vase-medium-size.stl",
-                download_url: "http://localhost:5173/models/ribbed-vase-medium-size.stl",
+                download_url: "/models/ribbed-vase-medium-size.stl",
                 size: 245032
             }
         ]
@@ -93,7 +93,7 @@ const MOCK_MODELS = [
             {
                 id: 501,
                 name: "example6.stl",
-                download_url: "http://localhost:5173/models/example6.stl",
+                download_url: "/models/example6.stl",
                 size: 198032
             }
         ]
@@ -105,6 +105,31 @@ const getAuthHeader = () => {
     if (!token)
         return null;
     return { 'Authorization': `Bearer ${token}` };
+};
+// Helper to filter out Non-Commercial (NC) models
+const filterCommercialModels = async (things, headers) => {
+    const validModels = [];
+    // We fetch details in parallel to check the license
+    const promises = things.map(async (thing) => {
+        try {
+            const res = await fetch(`https://api.thingiverse.com/things/${thing.id}`, { headers });
+            if (res.ok) {
+                const detail = await res.json();
+                const license = (detail.license || "").toLowerCase();
+                // CC BY-NC, CC BY-NC-SA, etc contain "nc" or "non-commercial"
+                if (license.includes('-nc') || license.includes('non-commercial') || license.includes('noncommercial')) {
+                    return null;
+                }
+                return thing;
+            }
+        }
+        catch (e) {
+            // Ignore errors for individual items
+        }
+        return null;
+    });
+    const results = await Promise.all(promises);
+    return results.filter(Boolean);
 };
 /**
  * GET /api/models/popular
@@ -124,8 +149,10 @@ const getPopularModels = async (req, res) => {
             throw new Error(`Thingiverse API responded with status ${response.status}`);
         }
         const data = await response.json();
+        // Filter out Non-Commercial models to comply with TOS
+        const commercialOnly = await filterCommercialModels(data, headers);
         // Map Thingiverse response to our clean client schema
-        const formatted = data.map(thing => ({
+        const formatted = commercialOnly.map(thing => ({
             id: thing.id,
             name: thing.name,
             thumbnail: thing.thumbnail,
@@ -169,7 +196,9 @@ const searchModels = async (req, res) => {
         }
         const data = await response.json();
         const hits = data.hits || data || [];
-        const formatted = hits.map(thing => ({
+        // Filter out Non-Commercial models to comply with TOS
+        const commercialOnly = await filterCommercialModels(hits, headers);
+        const formatted = commercialOnly.map(thing => ({
             id: thing.id,
             name: thing.name,
             thumbnail: thing.thumbnail,

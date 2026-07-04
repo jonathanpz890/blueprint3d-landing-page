@@ -26,16 +26,29 @@ export const NavBar: React.FC<NavBarProps> = ({ currentPage, setCurrentPage }) =
     useEffect(() => {
         // Find active button inside desktop horizontal nav menu
         const activeBtn = navRef.current?.querySelector('.nav-link.active') as HTMLButtonElement;
-        if (activeBtn) {
+        const navContainer = navRef.current;
+        
+        if (activeBtn && navContainer) {
+            let leftPos = activeBtn.offsetLeft;
+            
+            // Safari RTL offsetLeft bug fix: Safari measures offsetLeft from the right edge in RTL.
+            // To ensure physical left positioning universally, we use getBoundingClientRect in RTL.
+            if (document.documentElement.dir === 'rtl') {
+                const navRect = navContainer.getBoundingClientRect();
+                const btnRect = activeBtn.getBoundingClientRect();
+                // Subtract 1px for the container's border to get distance to padding edge
+                leftPos = btnRect.left - navRect.left - 1;
+            }
+
             setIndicatorStyle({
-                left: `${activeBtn.offsetLeft}px`,
+                left: `${leftPos}px`,
                 width: `${activeBtn.offsetWidth}px`,
                 opacity: 1
             });
         } else {
             setIndicatorStyle({ opacity: 0 });
         }
-    }, [currentPage]);
+    }, [currentPage, language]);
 
     return (
         <header className="site-header">
