@@ -108,7 +108,6 @@ const getAuthHeader = () => {
 };
 // Helper to filter out Non-Commercial (NC) models
 const filterCommercialModels = async (things, headers) => {
-    const validModels = [];
     // We fetch details in parallel to check the license
     const promises = things.map(async (thing) => {
         try {

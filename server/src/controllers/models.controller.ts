@@ -108,13 +108,12 @@ const getAuthHeader = () => {
 
 // Helper to filter out Non-Commercial (NC) models
 const filterCommercialModels = async (things: any[], headers: any): Promise<any[]> => {
-  const validModels = [];
   // We fetch details in parallel to check the license
   const promises = things.map(async (thing) => {
     try {
       const res = await fetch(`https://api.thingiverse.com/things/${thing.id}`, { headers });
       if (res.ok) {
-        const detail = await res.json();
+        const detail: any = await res.json();
         const license = (detail.license || "").toLowerCase();
         // CC BY-NC, CC BY-NC-SA, etc contain "nc" or "non-commercial"
         if (license.includes('-nc') || license.includes('non-commercial') || license.includes('noncommercial')) {
