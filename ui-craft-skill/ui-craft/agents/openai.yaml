@@ -1,0 +1,4 @@
+interface:
+  display_name: "UI Craft"
+  short_description: "Design distinctive, production-ready interfaces"
+  default_prompt: "Use $ui-craft to design and implement a distinctive UI for this product."

@@ -1,0 +1,588 @@
+.product-editor-page {
+  --editor-paper: #fff;
+  --editor-ink: #0b193d;
+  --editor-muted: #55657c;
+  --editor-line: #d4deee;
+  --editor-orange: #f97316;
+  --editor-soft: #eef3fc;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  max-width: 1540px;
+  min-width: 0;
+  margin: 0 auto;
+  padding: 0 0 110px;
+  color: var(--editor-ink);
+  font-family: var(--font-sans, 'Assistant', sans-serif);
+}
+
+.product-editor-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 28px;
+  margin: -4px -8px 30px;
+  padding: 0 8px 24px;
+  border-bottom: 1px solid var(--editor-line);
+  background: transparent;
+}
+.editor-heading-main {
+  display: grid;
+  gap: 15px;
+}
+.editor-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  color: #55657c;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+}
+.editor-back-link:hover {
+  color: var(--editor-orange);
+}
+.editor-title-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.editor-title-mark {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  color: var(--editor-orange);
+  background: #eef3fc;
+  border: 1px solid #d4deee;
+}
+.editor-title-row h1.MuiTypography-root {
+  color: var(--editor-ink);
+  font-family: var(--font-heading, 'Rubik', 'Assistant', sans-serif);
+  font-size: clamp(25px, 3vw, 34px);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.15;
+}
+.editor-title-row p {
+  margin: 5px 0 0;
+  color: var(--editor-muted);
+  font-size: 13px;
+}
+.editor-heading-tools {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.editor-heading-tools .MuiButton-root {
+  min-width: 0;
+  gap: 7px;
+  padding: 8px 10px;
+  border-radius: 3px;
+  color: #0b193d;
+  font-size: 14px;
+}
+.editor-heading-tools .MuiButton-root:hover {
+  background: #eef3fc;
+}
+.editor-heading-tools .editor-preview-button {
+  margin-inline-start: 12px;
+  border: 1px solid var(--editor-line);
+}
+
+.editor-section {
+  min-width: 0;
+  padding: clamp(20px, 3vw, 32px);
+  background: var(--editor-paper);
+  border: 1px solid var(--editor-line);
+  scroll-margin-top: 92px;
+}
+.editor-basics .MuiGrid-root {
+  min-width: 0;
+}
+.product-editor-page .MuiInputLabel-root {
+  color: #55657c;
+  font-size: 13px;
+}
+.product-editor-page .MuiOutlinedInput-root {
+  border-radius: 2px;
+  background: #fff;
+  color: var(--editor-ink);
+  font-size: 14px;
+}
+.product-editor-page .MuiOutlinedInput-notchedOutline {
+  border-color: #d4deee;
+}
+.product-editor-page .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline {
+  border-color: #64748b;
+}
+.product-editor-page .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+  border-color: var(--editor-orange);
+  border-width: 1px;
+}
+.product-editor-page .MuiFormHelperText-root {
+  margin-inline: 0;
+  color: #55657c;
+  font-size: 14px;
+}
+.editor-visibility-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding-top: 4px;
+}
+.editor-visibility-row .MuiFormControlLabel-label {
+  color: #0b193d;
+  font-size: 14px;
+}
+.sort-order-field {
+  width: min(180px, 45%);
+}
+.editor-studio > .MuiBox-root {
+  margin-top: 0;
+}
+.editor-studio > .MuiBox-root > .MuiTypography-h6:first-child {
+  display: none;
+}
+.editor-studio > .MuiBox-root > details {
+  margin: 0 0 18px;
+  padding: 0;
+  border: 1px solid var(--editor-line);
+  background: #fff;
+}
+.editor-studio > .MuiBox-root > details > summary {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 10px 14px !important;
+  color: #0b193d;
+  font-size: 14px;
+  font-weight: 650;
+  list-style: none;
+}
+.editor-studio > .MuiBox-root > details > summary::-webkit-details-marker {
+  display: none;
+}
+.editor-studio > .MuiBox-root > details > summary::after {
+  content: '+';
+  margin-inline-start: auto;
+  color: var(--editor-orange);
+  font-size: 18px;
+  font-weight: 400;
+}
+.editor-studio > .MuiBox-root > details[open] > summary::after {
+  content: '−';
+}
+.editor-studio > .MuiBox-root > details > .MuiBox-root {
+  padding: 5px 14px 14px !important;
+}
+.editor-studio > .MuiBox-root > details .MuiTypography-caption {
+  color: #55657c;
+  line-height: 1.6;
+}
+.editor-studio > .MuiBox-root > .MuiButton-outlined {
+  border-color: #173fde;
+  color: #173fde;
+  border-radius: 2px;
+  font-size: 14px;
+}
+.editor-studio > .MuiBox-root > .MuiButton-outlined:hover {
+  border-color: var(--editor-orange);
+  background: #eef3fc;
+}
+.editor-studio .pose-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(280px, 0.8fr);
+  gap: 18px;
+  align-items: start;
+  color: #0b193d;
+}
+.editor-studio .pose-viewport,
+.editor-studio .pose-inspector {
+  min-width: 0;
+  border: 1px solid #d4deee;
+  background: #fff;
+}
+.editor-studio .pose-viewport {
+  overflow: hidden;
+}
+.editor-studio .pose-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 13px 16px;
+  border-bottom: 1px solid #d4deee;
+  background: #fff;
+}
+.editor-studio .pose-toolbar > .MuiTypography-root {
+  color: #0b193d;
+  font-size: 13px;
+}
+.editor-studio .pose-toolbar .MuiButton-root,
+.editor-studio .pose-inspector .MuiButton-root {
+  min-height: 36px;
+  border-radius: 2px;
+  color: #0b193d;
+  border-color: #d4deee;
+  font-size: 14px;
+  text-transform: none;
+}
+.editor-studio .pose-toolbar .MuiButton-contained,
+.editor-studio .pose-inspector .pose-capture-action.MuiButton-contained {
+  color: #111827;
+  border-color: #f97316;
+  background: #f97316;
+  box-shadow: none;
+  font-weight: 700;
+}
+.editor-studio .pose-toolbar .MuiButton-contained:hover,
+.editor-studio .pose-inspector .pose-capture-action.MuiButton-contained:hover {
+  background: #173fde;
+}
+.editor-studio .pose-toolbar .MuiButton-outlined:hover,
+.editor-studio .pose-inspector .MuiButton-outlined:hover {
+  border-color: #f97316;
+  background: #eef3fc;
+}
+.editor-studio .pose-viewport > .MuiBox-root:last-child {
+  color: #55657c;
+  font-size: 14px;
+}
+.editor-studio .pose-inspector {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px;
+}
+.editor-studio .pose-inspector .MuiTypography-root {
+  color: #0b193d;
+}
+.editor-studio .pose-inspector .MuiTypography-h6 {
+  color: #0b193d;
+  font-size: 16px;
+  font-weight: 700;
+}
+.editor-studio .pose-inspector .MuiTypography-body2 {
+  color: #55657c;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.editor-studio .pose-panel-heading {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 3px;
+}
+.editor-studio .pose-panel-index {
+  color: #173fde;
+  font: 600 9px/1.4 var(--font-heading, monospace);
+  letter-spacing: 0.12em;
+}
+.editor-studio .pose-view-list {
+  display: grid;
+  gap: 6px;
+}
+.editor-studio .pose-inspector .pose-view-button {
+  display: flex;
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 8px 10px;
+  text-align: start;
+}
+.editor-studio .pose-inspector .pose-view-button.MuiButton-contained {
+  color: #fff7ed;
+  border-color: #173fde;
+  background: #eef3fc;
+}
+.editor-studio .pose-view-number {
+  color: #55657c;
+  font: 600 10px var(--font-heading, monospace);
+}
+.editor-studio .pose-view-current {
+  margin-inline-start: auto;
+  color: #173fde;
+  font: 600 8px var(--font-heading, monospace);
+  letter-spacing: 0.08em;
+}
+.editor-studio .pose-view-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 3px 0 8px;
+  border-bottom: 1px solid #d4deee;
+}
+.editor-studio .pose-inspector .pose-secondary-action {
+  color: #173fde;
+  border-color: #d4deee;
+}
+.editor-studio .pose-inspector .pose-delete-action {
+  margin-inline-start: auto;
+  color: #b62937;
+}
+.editor-studio .pose-inspector .pose-capture-action {
+  min-height: 40px;
+}
+.editor-studio .pose-part-heading {
+  margin-top: 5px;
+  padding-top: 13px;
+  border-top: 1px solid #d4deee;
+}
+.editor-studio .pose-inspector .MuiInputLabel-root {
+  color: #55657c;
+}
+.editor-studio .pose-inspector .MuiOutlinedInput-root {
+  color: #0b193d;
+  background: #fff;
+}
+.editor-studio .pose-inspector .MuiOutlinedInput-notchedOutline {
+  border-color: #d4deee;
+}
+.editor-studio .pose-inspector .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline {
+  border-color: #173fde;
+}
+.editor-studio .pose-inspector .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+  border-color: #f97316;
+}
+.editor-studio .pose-inspector .MuiFormLabel-root.Mui-focused {
+  color: #173fde;
+}
+.editor-studio .pose-inspector .MuiMenuItem-root {
+  color: #0b193d;
+}
+.editor-studio .pose-inspector .MuiMenuItem-root.Mui-selected {
+  background: #eef3fc;
+}
+.editor-studio .pose-inspector .MuiAlert-root {
+  border-radius: 2px;
+}
+.editor-studio .pose-inspector .MuiButton-root:focus-visible {
+  outline: 2px solid #173fde;
+  outline-offset: 2px;
+}
+.editor-story .MuiFormControlLabel-label {
+  color: #0b193d;
+  font-size: 14px;
+}
+.editor-story .MuiFormControlLabel-root {
+  margin: 0;
+}
+.editor-story > .MuiTextField-root {
+  margin-top: 16px;
+}
+.editor-savebar {
+  position: fixed;
+  z-index: 30;
+  inset-inline-start: 240px;
+  inset-inline-end: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 66px;
+  padding: 10px clamp(18px, 3vw, 42px);
+  border-top: 1px solid #d4deee;
+  background: #fffffffa;
+  box-shadow: 0 -6px 22px rgba(11, 25, 61, 0.05);
+  backdrop-filter: blur(8px);
+}
+.savebar-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #55657c;
+  font-size: 14px;
+}
+.save-state-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #166843;
+}
+.save-state-dot.is-dirty {
+  background: var(--editor-orange);
+}
+.savebar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.savebar-actions .MuiButton-root {
+  min-height: 40px;
+  border-radius: 2px;
+  font-size: 14px;
+}
+.savebar-actions .MuiButton-contained {
+  padding-inline: 20px;
+  background: var(--editor-orange);
+  box-shadow: none;
+}
+.savebar-actions .MuiButton-contained:hover {
+  background: #d75c17;
+  box-shadow: none;
+}
+.product-editor-page :is(a, button, [tabindex]):not(input, textarea):focus-visible {
+  outline: 2px solid #f97316;
+  outline-offset: 2px;
+}
+html:has(.product-editor-page) {
+  scroll-padding-top: 100px;
+}
+
+@media (max-width: 950px) {
+  .editor-savebar {
+    inset-inline-start: 0;
+  }
+}
+@media (max-width: 900px) {
+  .editor-studio .pose-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 760px) {
+  .product-editor-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 20px;
+    padding-bottom: 18px;
+  }
+  .editor-heading-tools {
+    width: 100%;
+  }
+  .editor-section {
+    padding: 20px 16px;
+  }
+  .editor-savebar {
+    min-height: 62px;
+    padding: 8px 14px;
+  }
+  .savebar-state {
+    font-size: 14px;
+  }
+  .savebar-actions {
+    gap: 4px;
+  }
+  .savebar-actions .MuiButton-root {
+    min-height: 38px;
+    padding-inline: 10px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 420px) {
+  .editor-title-row h1.MuiTypography-root {
+    font-size: 24px;
+  }
+  .editor-heading-tools .MuiButton-root {
+    padding-inline: 7px;
+  }
+  .editor-heading-tools .MuiButton-root span {
+    display: none;
+  }
+  .editor-heading-tools .editor-preview-button span {
+    display: inline;
+  }
+  .editor-visibility-row {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .sort-order-field {
+    width: 100%;
+  }
+  .savebar-state {
+    max-width: 132px;
+    line-height: 1.35;
+  }
+}
+.product-flow {
+  max-width: 1050px;
+  display: grid;
+  gap: 15px;
+  grid-template-columns: minmax(0, 1fr);
+  margin: auto;
+  width: 100%;
+}
+.product-flow .editor-section {
+  border-radius: 14px;
+  padding: clamp(18px, 2vw, 28px);
+}
+.product-flow .editor-basics h2 {
+  font-size: 22px;
+  margin: 0 0 24px;
+}
+.product-flow details.editor-section > summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font:
+    600 clamp(16px, 1.6vw, 20px) Rubik,
+    sans-serif;
+  cursor: pointer;
+}
+.product-flow details.editor-section > summary:after {
+  content: '+';
+  color: #173fde;
+  font-size: 24px;
+}
+.product-flow details.editor-section[open] > summary {
+  margin-bottom: 25px;
+}
+.product-flow details.editor-section[open] > summary:after {
+  content: '−';
+}
+.product-flow summary small {
+  margin-inline-start: auto;
+  font:
+    600 15px Assistant,
+    sans-serif;
+  color: #51617c;
+}
+.product-flow .MuiOutlinedInput-root,
+.product-flow .editor-studio details,
+.editor-savebar .MuiButton-root {
+  border-radius: 8px;
+}
+.product-flow .MuiInputLabel-root,
+.product-flow .MuiOutlinedInput-root {
+  font-size: 16px;
+}
+.product-flow .MuiOutlinedInput-notchedOutline {
+  border-color: #adbdd5;
+}
+.product-flow .MuiFormHelperText-root {
+  direction: ltr;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+.product-editor-page .savebar-actions .MuiButton-contained {
+  background: #183fda;
+  color: white;
+}
+
+@media (max-width: 600px) {
+  .editor-savebar .savebar-state {
+    display: none;
+  }
+  .editor-savebar .savebar-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
+.editor-back-link:dir(rtl) svg {
+  transform: scaleX(-1);
+}
+.editor-title-mark {
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+.editor-title-row p {
+  font-size: 15px;
+}
+.editor-heading-tools {
+  flex-wrap: wrap;
+}

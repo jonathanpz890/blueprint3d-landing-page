@@ -1,0 +1,72 @@
+--- a/src/services/print3d-hub/services/pricing.service.ts
++++ b/src/services/print3d-hub/services/pricing.service.ts
+@@ -1,22 +1,17 @@
+ export const VAT_RATE = 0.18;
+ export const QUOTE_CURRENCY = 'ILS'
+ 
+-// Preserve the shop's established shekel pricing when converting the old USD rates.
++// Only setup, machine time and historical USD amounts use the legacy conversion.
+ export const LEGACY_USD_TO_ILS = 3.7;
+-const materials = {
+-  PLA: { rate: 0.18, density: 1.24 },
+-  PETG: { rate: 0.18, density: 1.27 },
+-  TPU: { rate: 0.26, density: 1.21 },
+-};
++const ilsPerGram = { PLA: 0.10, PETG: 0.10, TPU: 0.15 } as const;
+ 
+ export function calculateUnitPrice(
+-  material: keyof typeof materials,
++  material: keyof typeof ilsPerGram,
+   weightg: number,
+   timeSeconds: number,
+ ) {
+-  const { rate, density } = materials[material];
+   const setupCost = 7 * LEGACY_USD_TO_ILS;
+-  const materialCost = weightg * (rate / density) * LEGACY_USD_TO_ILS;
++  const materialCost = weightg * ilsPerGram[material];
+   const printTimeCost = (timeSeconds / 3600) * 0.9 * LEGACY_USD_TO_ILS;
+   return {
+     setupCost,
+--- a/src/services/print3d-hub/controllers/management.orders.test.ts
++++ b/src/services/print3d-hub/controllers/management.orders.test.ts
+@@ -68,7 +68,39 @@
+     expect(res.status).toHaveBeenCalledWith(201);
+     expect(DBService.addOrder).toHaveBeenCalledOnce();
+     expect(DBService.addOrder).toHaveBeenCalledWith(
+-      expect.objectContaining({ subtotal: 33.29, vatAmount: 5.99, totalWithVat: 39.28 }),
++      expect.objectContaining({ subtotal: 27.98, vatAmount: 5.04, totalWithVat: 33.02 }),
++      expect.anything(),
++    );
++  });
++
++  it('prices the two PETG slices by weight and rounds each line before VAT', async () => {
++    const slices = [
++      { fileKey: '123e4567-e89b-12d3-a456-426614174000.stl', weightg: 108.71, timeSeconds: 31235.5 },
++      { fileKey: '123e4567-e89b-12d3-a456-426614174001.stl', weightg: 171.66, timeSeconds: 21041.2 },
++    ];
++    for (const slice of slices) {
++      vi.mocked(getSliceJob).mockResolvedValueOnce({
++        ...slice,
++        layerHeight: 0.2,
++        infillDensity: 20,
++        material: 'PETG',
++        expiresAt: Date.now() + 60_000,
++      });
++    }
++    vi.mocked(DBService.addOrder).mockResolvedValue({ id: 'order-2' } as never);
++    const req = {
++      body: {
++        customer: { name: 'Test Customer', email: 'test@example.com' },
++        models: slices.map(({ fileKey }) => ({ fileKey, material: 'PETG', quantity: 1 })),
++      },
++    };
++    const res = { status: vi.fn().mockReturnThis(), json: vi.fn() };
++
++    await addOrderController(req as never, res as never);
++
++    expect(res.status).toHaveBeenCalledWith(201);
++    expect(DBService.addOrder).toHaveBeenCalledWith(
++      expect.objectContaining({ subtotal: 128.19, vatAmount: 23.07, totalWithVat: 151.26 }),
+       expect.anything(),
+     );
+   });
